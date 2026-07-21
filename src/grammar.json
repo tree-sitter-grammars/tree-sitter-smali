@@ -3412,7 +3412,7 @@
                 },
                 {
                   "type": "PATTERN",
-                  "value": "[^abfnrtvxu'\\\"\\\\\\?]"
+                  "value": "[^btnfru'\\\"\\\\]"
                 }
               ]
             }
@@ -3442,23 +3442,11 @@
             "members": [
               {
                 "type": "PATTERN",
-                "value": "[^xu0-7]"
-              },
-              {
-                "type": "PATTERN",
-                "value": "[0-7]{1,3}"
-              },
-              {
-                "type": "PATTERN",
-                "value": "x[0-9a-fA-F]{2}"
+                "value": "[btnfr'\\\"\\\\]"
               },
               {
                 "type": "PATTERN",
                 "value": "u[0-9a-fA-F]{4}"
-              },
-              {
-                "type": "PATTERN",
-                "value": "u\\{[0-9a-fA-F]+\\}"
               }
             ]
           }
@@ -3489,20 +3477,12 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_escape_sequence"
-                },
-                {
-                  "type": "PATTERN",
-                  "value": "[^\\\\']"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "_escape_sequence"
             },
             {
-              "type": "BLANK"
+              "type": "PATTERN",
+              "value": "[^\\\\']"
             }
           ]
         },
