@@ -360,6 +360,8 @@ export default grammar({
 
   conflicts: $ => [
     [$.field_definition], // smali/src/test/resources/LexerTest/RealSmaliFileTest.smali to understand why
+    // annotations after a .param belong to it only if '.end param' follows
+    [$.param_directive],
     // an access modifier followed by ':' or '(' is a member name
     [$.access_modifiers],
   ],
@@ -458,14 +460,19 @@ export default grammar({
       '.end subannotation',
     ),
 
-    param_directive: $ => prec.right(seq(
+    // the reference rule:
+    // REGISTER (COMMA STRING_LITERAL)? annotation* END_PARAM_DIRECTIVE?
+    // Without `.end param` the reference parser hands the annotations to the
+    // method, so they only belong to the param when `.end param` follows.
+    param_directive: $ => seq(
       '.param',
       $.parameter,
-      optional(choice(
-        seq(repeat($.annotation_directive), '.end param'),
-        seq(optional(','), choice($.literal, alias($.identifier, $.param_identifier))),
+      optional(seq(optional(','), choice($.literal, alias($.identifier, $.param_identifier)))),
+      optional(seq(
+        repeat($.annotation_directive),
+        '.end param',
       )),
-    )),
+    ),
 
     parameter_directive: $ => prec.right(seq(
       '.parameter',
