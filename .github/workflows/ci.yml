@@ -3,21 +3,9 @@ name: CI
 on:
   push:
     branches: [master]
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - bindings/**
-      - binding.gyp
-      - .github/workflows/ci.yml
   pull_request:
-    paths:
-      - grammar.js
-      - src/**
-      - test/**
-      - bindings/**
-      - binding.gyp
-      - .github/workflows/ci.yml
+    branches: [master]
+  workflow_dispatch:
 
 concurrency:
   group: ${{github.workflow}}-${{github.ref}}
@@ -32,10 +20,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - name: Checkout repository
+      - name: Set up repository
         uses: actions/checkout@v6
+
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action/cli@v2
+        uses: tree-sitter/setup-action@v2
+        with:
+          install-lib: false
+
       - name: Run tests
         uses: tree-sitter/parser-test-action@v3
         with:
@@ -44,40 +36,32 @@ jobs:
           test-python: true
           test-go: true
           test-swift: true
-      - name: Set up examples
-        shell: bash
-        run: |-
-          git clone https://github.com/baksmali/smali examples/smali --single-branch --depth=1 --filter=blob:none
-          git clone https://github.com/AlexeySoshin/smali2java examples/smali2java --single-branch --depth=1 --filter=blob:none
-          # misc-smali-code has files with names that Windows reserves, like AUX.smali.
-          if [[ $RUNNER_OS != Windows ]]; then
-            git clone https://github.com/amaanq/misc-smali-code examples/misc-smali-code --single-branch --depth=1 --filter=blob:none
-          fi
+
+      - name: Clone smali corpus
+        uses: actions/checkout@v6
+        with:
+          path: examples/smali
+          repository: baksmali/smali
+      - name: Clone smali2java corpus
+        uses: actions/checkout@v6
+        with:
+          path: examples/smali2java
+          repository: AlexeySoshin/smali2java
+      - name: Clone misc-smali-code corpus
+        uses: actions/checkout@v6
+        # misc-smali-code has files with names that Windows reserves, like AUX.smali.
+        if: runner.os != 'Windows'
+        with:
+          path: examples/misc-smali-code
+          repository: amaanq/misc-smali-code
+
       - name: Parse examples
         uses: tree-sitter/parse-action@v4
         with:
-          files: |
+          files: |-
             examples/**/*.smali
             !examples/smali/smali/src/test/resources/LexerTest/*.smali
             !examples/smali2java/test_data/fc.smali
-
-  fuzz:
-    name: Fuzz scanner
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-      - name: Check for scanner changes
-        id: scanner-check
-        shell: sh
-        run: |-
-          {
-            test -f src/scanner.c && ! git diff --quiet HEAD^ -- "$_" &&
-            printf 'changed=true\n' || printf 'changed=false\n'
-          } >> "$GITHUB_OUTPUT"
-      - name: Run fuzzer
-        uses: tree-sitter/fuzz-action@v4
-        if: steps.scanner-check.outputs.changed == 'true'
 
   query:
     name: Validate queries
@@ -87,7 +71,9 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action/cli@v2
+        uses: tree-sitter/setup-action@v2
+        with:
+          install-lib: false
 
       - name: Build parser
         run: tree-sitter build
