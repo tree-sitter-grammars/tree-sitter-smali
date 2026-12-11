@@ -655,8 +655,8 @@ export default grammar({
 
     // special builtins
     register: $ => choice($.variable, $.parameter),
-    variable: _ => token.immediate(/v\d+/),
-    parameter: _ => token.immediate(/p\d+/),
+    variable: _ => token(prec(1, /v\d+/)),
+    parameter: _ => token(prec(1, /p\d+/)),
 
     // lists
     list: $ => seq(
