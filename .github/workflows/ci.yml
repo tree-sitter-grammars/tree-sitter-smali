@@ -45,10 +45,14 @@ jobs:
           test-go: true
           test-swift: true
       - name: Set up examples
+        shell: bash
         run: |-
           git clone https://github.com/baksmali/smali examples/smali --single-branch --depth=1 --filter=blob:none
           git clone https://github.com/AlexeySoshin/smali2java examples/smali2java --single-branch --depth=1 --filter=blob:none
-          git clone https://github.com/amaanq/misc-smali-code examples/misc-smali-code --single-branch --depth=1 --filter=blob:none
+          # misc-smali-code has files with names that Windows reserves, like AUX.smali.
+          if [[ $RUNNER_OS != Windows ]]; then
+            git clone https://github.com/amaanq/misc-smali-code examples/misc-smali-code --single-branch --depth=1 --filter=blob:none
+          fi
       - name: Parse examples
         uses: tree-sitter/parse-action@v4
         with:
