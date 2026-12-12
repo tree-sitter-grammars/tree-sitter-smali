@@ -661,6 +661,11 @@
     }
   },
   {
+    "type": "field_identifier",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "field_type",
     "named": true,
     "fields": {},
@@ -860,6 +865,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "method_identifier",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "method_signature",
@@ -1647,10 +1657,6 @@
     "named": false
   },
   {
-    "type": "field_identifier",
-    "named": true
-  },
-  {
     "type": "fill-array-data",
     "named": false
   },
@@ -2025,10 +2031,6 @@
   {
     "type": "long-to-int",
     "named": false
-  },
-  {
-    "type": "method_identifier",
-    "named": true
   },
   {
     "type": "monitor-enter",
