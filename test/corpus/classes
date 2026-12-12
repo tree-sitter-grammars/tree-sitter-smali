@@ -173,3 +173,103 @@ Test a class without an access modifier
       (identifier)))
   (source_directive
     (string)))
+
+========================================================================
+Test annotations with type values
+========================================================================
+
+# baksmali output for a Class-valued annotation element:
+# @Meta(typeValue = byte[].class, typeArray = {int.class, String[].class})
+.class public LSample;
+.super Ljava/lang/Object;
+
+.annotation runtime LMeta;
+    typeArray = {
+        I,
+        [Ljava/lang/String;
+    }
+    typeValue = [B
+.end annotation
+
+---
+
+(class_definition
+  (comment)
+  (comment)
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (annotation_directive
+    (annotation_visibility)
+    (class_identifier
+      (identifier))
+    (annotation_property
+      (annotation_key)
+      (annotation_value
+        (list
+          (primitive_type)
+          (array_type
+            (class_identifier
+              (identifier)
+              (identifier)
+              (identifier))))))
+    (annotation_property
+      (annotation_key)
+      (annotation_value
+        (array_type
+          (primitive_type))))))
+
+========================================================================
+Test an annotation default with a void type value
+========================================================================
+
+# baksmali output for `Class<?> factory() default void.class;`
+.class public interface abstract annotation LMeta;
+.super Ljava/lang/Object;
+
+.annotation system Ldalvik/annotation/AnnotationDefault;
+    value = .subannotation LMeta;
+        factory = V
+    .end subannotation
+.end annotation
+
+---
+
+(class_definition
+  (comment)
+  (class_directive
+    (access_modifiers
+      (access_modifier)
+      (access_modifier)
+      (access_modifier)
+      (access_modifier))
+    (class_identifier
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (annotation_directive
+    (annotation_visibility)
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier))
+    (annotation_property
+      (annotation_key)
+      (annotation_value
+        (subannotation_directive
+          (class_identifier
+            (identifier))
+          (annotation_property
+            (annotation_key)
+            (annotation_value
+              (primitive_type))))))))
