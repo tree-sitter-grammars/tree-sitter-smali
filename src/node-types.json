@@ -182,6 +182,14 @@
         "named": true
       },
       {
+        "type": "field_offset",
+        "named": true
+      },
+      {
+        "type": "inline_index",
+        "named": true
+      },
+      {
         "type": "jmp_label",
         "named": true
       },
@@ -215,6 +223,14 @@
       },
       {
         "type": "type",
+        "named": true
+      },
+      {
+        "type": "verification_error_type",
+        "named": true
+      },
+      {
+        "type": "vtable_index",
         "named": true
       }
     ]
@@ -1138,6 +1154,11 @@
     }
   },
   {
+    "type": "verification_error_type",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "\n",
     "named": false
   },
@@ -1482,6 +1503,10 @@
     "named": false
   },
   {
+    "type": "class-change-error",
+    "named": false
+  },
+  {
     "type": "cmp-long",
     "named": false
   },
@@ -1651,6 +1676,10 @@
     "named": true
   },
   {
+    "type": "field_offset",
+    "named": true
+  },
+  {
     "type": "fill-array-data",
     "named": false
   },
@@ -1680,6 +1709,10 @@
   },
   {
     "type": "float-to-long",
+    "named": false
+  },
+  {
+    "type": "generic-error",
     "named": false
   },
   {
@@ -1819,6 +1852,22 @@
     "named": false
   },
   {
+    "type": "illegal-class-access",
+    "named": false
+  },
+  {
+    "type": "illegal-field-access",
+    "named": false
+  },
+  {
+    "type": "illegal-method-access",
+    "named": false
+  },
+  {
+    "type": "inline_index",
+    "named": true
+  },
+  {
     "type": "instance-get",
     "named": false
   },
@@ -1828,6 +1877,10 @@
   },
   {
     "type": "instance-put",
+    "named": false
+  },
+  {
+    "type": "instantiation-error",
     "named": false
   },
   {
@@ -2159,6 +2212,22 @@
     "named": false
   },
   {
+    "type": "no-error",
+    "named": false
+  },
+  {
+    "type": "no-such-class",
+    "named": false
+  },
+  {
+    "type": "no-such-field",
+    "named": false
+  },
+  {
+    "type": "no-such-method",
+    "named": false
+  },
+  {
     "type": "nop",
     "named": false
   },
@@ -2280,6 +2349,14 @@
   },
   {
     "type": "return-void",
+    "named": false
+  },
+  {
+    "type": "return-void-barrier",
+    "named": false
+  },
+  {
+    "type": "return-void-no-barrier",
     "named": false
   },
   {
@@ -2467,14 +2544,6 @@
     "named": false
   },
   {
-    "type": "sub-int/lit16",
-    "named": false
-  },
-  {
-    "type": "sub-int/lit8",
-    "named": false
-  },
-  {
     "type": "sub-long",
     "named": false
   },
@@ -2545,6 +2614,10 @@
   {
     "type": "volatile",
     "named": false
+  },
+  {
+    "type": "vtable_index",
+    "named": true
   },
   {
     "type": "whitelist",

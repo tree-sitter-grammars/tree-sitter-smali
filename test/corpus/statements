@@ -88,3 +88,156 @@ Test statements with variable and number literal arguments
     (expression
       (opcode)
       (variable))))
+
+========================================================================
+Test odex return-void opcodes
+========================================================================
+
+.class public LA/BC;
+.super Ljava/lang/Object;
+
+.method public barrier()V
+	return-void-barrier
+.end method
+
+.method public noBarrier()V
+	return-void-no-barrier
+.end method
+
+---
+
+(class_definition
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (method_definition
+    (access_modifier)
+    (method_signature
+      (method_identifier)
+      (primitive_type))
+    (expression
+      (opcode)))
+  (method_definition
+    (access_modifier)
+    (method_signature
+      (method_identifier)
+      (primitive_type))
+    (expression
+      (opcode))))
+
+========================================================================
+Test throw-verification-error statements
+========================================================================
+
+.class public LA/BC;
+.super Ljava/lang/Object;
+
+.method public verify()V
+	throw-verification-error no-such-class, LA/BC;
+	throw-verification-error illegal-method-access, LA/BC;->run()V
+.end method
+
+---
+
+(class_definition
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (method_definition
+    (access_modifier)
+    (method_signature
+      (method_identifier)
+      (primitive_type))
+    (expression
+      (opcode)
+      (verification_error_type)
+      (class_identifier
+        (identifier)
+        (identifier)))
+    (expression
+      (opcode)
+      (verification_error_type)
+      (body
+        (full_method_signature
+          (class_identifier
+            (identifier)
+            (identifier))
+          (method_signature
+            (method_identifier)
+            (primitive_type)))))))
+
+========================================================================
+Test odex index operands
+========================================================================
+
+.class public LA/BC;
+.super Ljava/lang/Object;
+
+.method public quick()V
+	execute-inline {p0}, inline@0x5
+	invoke-virtual-quick {p0}, vtable@0xb
+	execute-inline {p0}, inline@5
+	invoke-virtual-quick {p0}, vtable@28
+	iget-quick p0, p0, field@0x10
+.end method
+
+---
+
+(class_definition
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (method_definition
+    (access_modifier)
+    (method_signature
+      (method_identifier)
+      (primitive_type))
+    (expression
+      (opcode)
+      (list
+        (parameter))
+      (inline_index))
+    (expression
+      (opcode)
+      (list
+        (parameter))
+      (vtable_index))
+    (expression
+      (opcode)
+      (list
+        (parameter))
+      (inline_index))
+    (expression
+      (opcode)
+      (list
+        (parameter))
+      (vtable_index))
+    (expression
+      (opcode)
+      (parameter)
+      (parameter)
+      (field_offset))))
