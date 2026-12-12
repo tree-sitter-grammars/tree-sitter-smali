@@ -3265,7 +3265,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "_escape_sequence"
+                "name": "escape_sequence"
               }
             ]
           }
@@ -3287,39 +3287,6 @@
         }
       }
     },
-    "_escape_sequence": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "PREC",
-          "value": 2,
-          "content": {
-            "type": "IMMEDIATE_TOKEN",
-            "content": {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "\\"
-                },
-                {
-                  "type": "PATTERN",
-                  "value": "[^abfnrtvxu'\\\"\\\\\\?]"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "type": "PREC",
-          "value": 1,
-          "content": {
-            "type": "SYMBOL",
-            "name": "escape_sequence"
-          }
-        }
-      ]
-    },
     "escape_sequence": {
       "type": "IMMEDIATE_TOKEN",
       "content": {
@@ -3334,23 +3301,11 @@
             "members": [
               {
                 "type": "PATTERN",
-                "value": "[^xu0-7]"
-              },
-              {
-                "type": "PATTERN",
-                "value": "[0-7]{1,3}"
-              },
-              {
-                "type": "PATTERN",
-                "value": "x[0-9a-fA-F]{2}"
+                "value": "[btnfr'\"\\\\]"
               },
               {
                 "type": "PATTERN",
                 "value": "u[0-9a-fA-F]{4}"
-              },
-              {
-                "type": "PATTERN",
-                "value": "u\\{[0-9a-fA-F]+\\}"
               }
             ]
           }
@@ -3381,20 +3336,12 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_escape_sequence"
-                },
-                {
-                  "type": "PATTERN",
-                  "value": "[^\\\\']"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "escape_sequence"
             },
             {
-              "type": "BLANK"
+              "type": "PATTERN",
+              "value": "[^\\\\']"
             }
           ]
         },

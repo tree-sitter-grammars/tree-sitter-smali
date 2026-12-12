@@ -729,7 +729,7 @@ export default grammar({
       '"',
       repeat(choice(
         $.string_fragment,
-        $._escape_sequence,
+        $.escape_sequence,
       )),
       '"',
     ),
@@ -739,18 +739,11 @@ export default grammar({
     // so as to obtain a node in the CST.
     string_fragment: _ => token.immediate(prec(1, /[^"\\]+/)),
 
-    _escape_sequence: $ => choice(
-      prec(2, token.immediate(seq('\\', /[^abfnrtvxu'\"\\\?]/))),
-      prec(1, $.escape_sequence),
-    ),
     escape_sequence: _ => token.immediate(seq(
       '\\',
       choice(
-        /[^xu0-7]/,
-        /[0-7]{1,3}/,
-        /x[0-9a-fA-F]{2}/,
+        /[btnfr'"\\]/,
         /u[0-9a-fA-F]{4}/,
-        /u\{[0-9a-fA-F]+\}/,
       ),
     )),
 
@@ -758,10 +751,10 @@ export default grammar({
 
     character: $ => seq(
       '\'',
-      optional(choice(
-        $._escape_sequence,
+      choice(
+        $.escape_sequence,
         /[^\\']/,
-      )),
+      ),
       '\'',
     ),
 
