@@ -173,3 +173,97 @@ Test a class without an access modifier
       (identifier)))
   (source_directive
     (string)))
+
+========================================================================
+Test a class with backtick-quoted descriptor segments
+========================================================================
+
+.class public L`com`/`test pkg`/Cls;
+.super Ljava/lang/Object;
+
+---
+
+(class_definition
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier))))
+
+========================================================================
+Test a class with unicode characters in the descriptor
+========================================================================
+
+.class public Lcom/テスト/Cls;
+.super Ljava/lang/Object;
+
+---
+
+(class_definition
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier))))
+
+========================================================================
+Test annotation keys with unusual characters
+========================================================================
+
+# baksmali output for an annotation element named `a$b` ('$' is legal in
+# JVM member names); unicode and quoted keys follow the same rule
+.class public LSample;
+.super Ljava/lang/Object;
+
+.annotation runtime LMeta;
+    a$b = "dollar key"
+    ключ = 1
+    `quoted key` = 2
+.end annotation
+
+---
+
+(class_definition
+  (comment)
+  (comment)
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (annotation_directive
+    (annotation_visibility)
+    (class_identifier
+      (identifier))
+    (annotation_property
+      (annotation_key)
+      (annotation_value
+        (string
+          (string_fragment))))
+    (annotation_property
+      (annotation_key)
+      (annotation_value
+        (number)))
+    (annotation_property
+      (annotation_key)
+      (annotation_value
+        (number)))))
