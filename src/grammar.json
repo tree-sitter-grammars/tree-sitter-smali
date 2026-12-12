@@ -2239,6 +2239,14 @@
               {
                 "type": "SYMBOL",
                 "name": "number"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "access_modifier"
+              },
+              {
+                "type": "STRING",
+                "value": "constructor"
               }
             ]
           },
@@ -2292,6 +2300,14 @@
               {
                 "type": "SYMBOL",
                 "name": "number"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "access_modifier"
+              },
+              {
+                "type": "STRING",
+                "value": "constructor"
               }
             ]
           },
@@ -3438,6 +3454,9 @@
   "conflicts": [
     [
       "field_definition"
+    ],
+    [
+      "access_modifiers"
     ]
   ],
   "precedences": [],
