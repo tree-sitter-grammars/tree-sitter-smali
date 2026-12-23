@@ -1,0 +1,76 @@
+========================================================================
+Test a hash and a space in character literals
+========================================================================
+
+.class public LSample;
+.super Ljava/lang/Object;
+
+.field public static a:C = '#' # comment
+.field public static b:C = ' '
+
+---
+
+(class_definition
+  (class_directive
+    (access_modifiers
+      (access_modifier))
+    (class_identifier
+      (identifier)))
+  (super_directive
+    (class_identifier
+      (identifier)
+      (identifier)
+      (identifier)))
+  (field_definition
+    (access_modifiers
+      (access_modifier)
+      (access_modifier))
+    (field_identifier)
+    (field_type
+      (primitive_type))
+    (character))
+  (comment)
+  (field_definition
+    (access_modifiers
+      (access_modifier)
+      (access_modifier))
+    (field_identifier)
+    (field_type
+      (primitive_type))
+    (character)))
+
+========================================================================
+Reject a leading space before a character
+:error
+========================================================================
+
+.class public LSample;
+.super Ljava/lang/Object;
+
+.field public static a:C = ' a'
+
+---
+
+========================================================================
+Reject a trailing space after a character
+:error
+========================================================================
+
+.class public LSample;
+.super Ljava/lang/Object;
+
+.field public static a:C = 'a '
+
+---
+
+========================================================================
+Reject two spaces in a character literal
+:error
+========================================================================
+
+.class public LSample;
+.super Ljava/lang/Object;
+
+.field public static a:C = '  '
+
+---

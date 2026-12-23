@@ -760,9 +760,10 @@ export default grammar({
       '\'',
       optional(choice(
         $._escape_sequence,
-        /[^\\']/,
+        // A literal '#' must take precedence over a line comment.
+        token.immediate(prec(1, /[^\\']/)),
       )),
-      '\'',
+      token.immediate('\''),
     ),
 
     null: _ => 'null',
