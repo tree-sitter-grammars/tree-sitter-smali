@@ -46,6 +46,19 @@ const restriction_flags = [
   'test-api',
 ];
 
+const verification_error_types = [
+  'no-error',
+  'generic-error',
+  'no-such-class',
+  'no-such-field',
+  'no-such-method',
+  'illegal-class-access',
+  'illegal-field-access',
+  'illegal-method-access',
+  'class-change-error',
+  'instantiation-error',
+];
+
 const primitives = ['V', 'Z', 'B', 'S', 'C', 'I', 'J', 'F', 'D'];
 
 const opcodes = [
@@ -64,6 +77,8 @@ const opcodes = [
   'move-result-object',
   'move-exception',
   'return-void',
+  'return-void-barrier',
+  'return-void-no-barrier',
   'return',
   'return-wide',
   'return-object',
@@ -272,7 +287,6 @@ const opcodes = [
   'div-double/2addr',
   'rem-double/2addr',
   'add-int/lit16',
-  'sub-int/lit16',
   'mul-int/lit16',
   'div-int/lit16',
   'rem-int/lit16',
@@ -280,7 +294,6 @@ const opcodes = [
   'or-int/lit16',
   'xor-int/lit16',
   'add-int/lit8',
-  'sub-int/lit8',
   'mul-int/lit8',
   'div-int/lit8',
   'rem-int/lit8',
@@ -488,7 +501,20 @@ export default grammar({
       $.subannotation_directive,
       $.method_handle,
       $.custom_invoke,
+      $.verification_error_type,
+      $.inline_index,
+      $.vtable_index,
+      $.field_offset,
     ),
+
+    // the first operand of throw-verification-error
+    verification_error_type: _ => choice(...verification_error_types),
+
+    // The smali lexer expects hex, but baksmali prints inline and vtable
+    // indices in decimal. Both use hex for field offsets.
+    inline_index: _ => token(/inline@(0x[0-9a-fA-F]+|[0-9]+)/),
+    vtable_index: _ => token(/vtable@(0x[0-9a-fA-F]+|[0-9]+)/),
+    field_offset: _ => token(/field@0x[0-9a-fA-F]+/),
 
     // code declarations
     directive: $ => choice(
