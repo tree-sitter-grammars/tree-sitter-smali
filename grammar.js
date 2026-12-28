@@ -7,9 +7,6 @@
  * @see {@link https://source.android.com/docs/core/runtime/dalvik-bytecode|official dex bytecode reference}
  */
 
-/* eslint-disable arrow-parens */
-/* eslint-disable camelcase */
-/* eslint-disable-next-line spaced-comment */
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
