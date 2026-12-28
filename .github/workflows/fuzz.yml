@@ -4,15 +4,24 @@ on:
   push:
     branches: [master]
     paths:
+      - grammar.js
       - src/scanner.c
   pull_request:
     paths:
+      - grammar.js
       - src/scanner.c
 
+concurrency:
+  group: ${{github.workflow}}-${{github.ref}}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  fuzz:
     name: Parser fuzzing
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: tree-sitter/fuzz-action@v4
+      - name: Set up repository
+        uses: actions/checkout@v7
+
+      - name: Run fuzzer
+        uses: tree-sitter/fuzz-action@v4
